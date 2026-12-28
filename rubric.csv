@@ -1,0 +1,22 @@
+需求编号,验收项,维度,前置条件,验证动作,通过条件（是）,失败反例（否）,证据路径
+B01,01 题包组成,完整性,解压到空目录,从根目录打开四部分并跟随题面链接,原始题面和输入可以独立发题且同包有可运行成品与本表,仅有视频或发题材料依赖参考代码,brief.md|inputs/radii.json|inputs/geometry.md|inputs/storyboard.md|inputs/palette.json|reference/scene.mjs|rubric.csv
+B01,02 两种使用方式,功能,安装依赖并准备默认视频,npm start 打开课件并独立播放 MP4,网页可互动且视频可脱机播放同一圈,网页仅嵌入成片或视频依赖网页服务,evidence/browser.md|reference/video/cycloid-100.mp4|evidence/video.txt
+B02,03 运动与停留,定量,三档半径,执行 npm test 并核算角度边界,第 0 至 30 帧为零角且第 165 帧为 π 且第 300 至 359 帧为 2π,按全部 360 帧匀分一圈造成半圈错位,inputs/geometry.md|reference/scene.mjs|evidence/test.txt
+B02,04 无滑动约束,定量,三档半径逐帧抽取坐标,按几何基准核对轮心位移与红点相对位置,轮心横坐标为 Rθ 且红点符合摆线方程，红点到轮心距离为 R 且不低于地面，数值容差 1e-8,轮心向右但轮子逆转或红点脱离轮缘,inputs/geometry.md|reference/scene.mjs|evidence/test.txt|evidence/measurements.csv
+B03,05 关键位置,视觉,R 为 100 且答案可见,依次查看三张关键图,起点与一圈红点分别接触地面的左端和右端，半圈红点位于轮心正上方且曲线止于红点,半圈红点在地面或画出尚未走过的后半段,evidence/frame-030.png|evidence/frame-165.png|evidence/frame-300.png
+B03,06 版面与可读性,视觉,原尺寸查看三张关键图,比对色标与分镜并核对两个读数标签,青绿标记轮心且朱红标记轮缘，中文无缺字，图形与字幕不遮挡读数，半圈与结尾可读,两路数字互换或被字幕覆盖或贴边裁切,inputs/palette.json|inputs/storyboard.md|evidence/frame-030.png|evidence/frame-165.png|evidence/frame-300.png
+B04,07 播放和暂停,功能,打开课件,启动播放后暂停并记录两次帧号和读数,播放时前进，暂停后保持同一帧且读数不漂移,暂停后数字仍更新,evidence/browser.md
+B04,08 步进和定位,功能,暂停状态,拖到 164 帧，向前一步再退一步，依次点击起点、半圈和整圈,步进为 164 到 165 再回 164，三个按钮依次定位到第 30、165、300 帧,点击步进跳过最高点或进度条与画面不同步,evidence/browser.md|inputs/storyboard.md
+B04,09 逆序寻帧,定量,同一运行环境及同一半径和答案设置,运行 npm test 并比较跳转前后同帧未压缩像素与数值,重复访问同帧时数值及 RGBA 像素一致,向前拖动后残留上一帧的长轨迹,evidence/test.txt|reference/scene.mjs
+B05,10 半径联动,功能,显示答案并定位整圈,检查默认半径后依次切换 50 和 150,默认 100，半径 50 和 150 的红点全程分别为 400 和 1200，均能看到完整轨迹,只改标签或使用像素尺寸替代真实长度,evidence/browser.md|inputs/radii.json|inputs/geometry.md
+B05,11 隐藏与再显示,视觉,半圈与整圈,切换答案并对照显隐状态,隐藏时两项读数为问号且无答案公式或结论字幕，再显示时与当前半径及帧号匹配,只隐藏数字而字幕仍给出 8R 或路程差,evidence/frame-300-hidden.png|evidence/frame-300.png|evidence/browser.md|reference/scene.mjs
+B06,12 半圈与整圈,定量,三档半径且显示答案,执行 npm test 并以几何基准复算,半圈高度 2R 且红点路程 4R，整圈轮心路程 2πR 且红点路程 8R，结尾差值依次为 85.84 和 171.68 及 257.52,把圆周长作为红点路程或换半径后仍显示 171.68,inputs/geometry.md|evidence/test.txt|reference/scene.mjs
+B06,13 弦长交叉核算,定量,取未舍入的红点坐标,执行 npm test 并按第 30 至 300 帧的 270 段独立求和,每一档的弦长和与 8R 之差的绝对值均小于 0.01,任一档误差达到 0.01 或用解析弧长相减代替弦长,inputs/geometry.md|evidence/test.txt
+B06,14 非法输入,功能,从项目根目录导入 motion,依次试用越界帧及非整数帧和未提供的半径,每一次都明确抛出 RangeError,接受 360 帧或将非法半径静默换为 100,inputs/validation.md|reference/scene.mjs|evidence/test.txt
+B07,15 网页导出,功能,改变半径和答案状态后停在中途,点击导出 MP4 并解码下载文件,从第 0 帧开始至第 359 帧，半径及显隐与导出时一致,以当前帧作为首帧或复用此前半径的视频,evidence/browser.md|inputs/validation.md|tests/video.mjs
+B07,16 编码参数,定量,FFmpeg 支持 libx264,执行 npm run render 后执行 npm run verify,H.264 视频为 960×540 且连续 360 帧、30 fps、12 秒、无音轨，验证命令返回 0,仅计算写入帧数未解码或时间戳漂移或含音轨,evidence/video.txt|reference/encode.mjs|tests/video.mjs
+B07,17 视频画面对照,视觉,默认 MP4 和同参数源画布,解码第 0、30、165、300、359 帧并执行 npm run verify,RGB 平均绝对误差在全帧小于 6、字幕与读数分别小于 10、两处标记分别小于 24，半径和答案状态匹配,全图近似但关键读数误用其他半径且校验仍通过,evidence/video.txt|tests/video.mjs
+B08,18 干净复现,功能,具备 Node.js 24 和 FFmpeg 且无 node_modules,依次执行 npm ci、npm test、npm run render、npm run verify，再运行 npm start,前四项均返回 0 且网页正常运行，反例校验能返回非零,仅在已有依赖目录中可运行或校验错误视频仍成功,README.md|package-lock.json|evidence/test.txt|evidence/video.txt|evidence/browser.md
+B08,19 来源与权利,合规,核对文件清单,依次检查原创授权和字体及依赖许可,原创部分明确覆盖内部分析、训练、评测和改写，字体修改可追溯，第三方许可分列,把字体或开源依赖一并声明为独占原创,SOURCES.md|reference/fonts/OFL.txt|reference/licenses/canvas.txt|package-lock.json
+B09,20 教学动画题型,题型,从提问到解答走完一次教学流程,在半圈处预测再开启答案，换半径导出并查看生成代码,同一模型同时支持无滑动几何、逆序逐帧、半径与答案联动、无声逐帧编码，可从输入复算教学结论,仅播放既有影片或只做公式计算而无运动演示,brief.md|inputs/validation.md|reference/scene.mjs|reference/encode.mjs|evidence/browser.md|evidence/video.txt
+B09,21 独立性,独立性,准备可比对的题目清单,按核对卡逐项比对任务目标、输入、时间线、操作与验证方法,可比范围中没有整套目标和输入及交互与验收逻辑相同的题目，记录比对范围,相同题目仅更换名称与配色，或未比对即宣称全库唯一,inputs/validation.md|brief.md|inputs/radii.json|inputs/geometry.md|inputs/storyboard.md

@@ -1,0 +1,7 @@
+{
+  "name":"cycloid-one-turn","version":"1.0.0","private":true,"type":"module",
+  "description":"摆线的一圈 · 可复现的数学动画实验",
+  "engines":{"node":">=24 <25"},
+  "scripts":{"start":"node reference/server.mjs","render":"node reference/encode.mjs","test":"node tests/check.mjs","verify":"node tests/video.mjs"},
+  "dependencies":{"@napi-rs/canvas":"1.2.1"}
+}

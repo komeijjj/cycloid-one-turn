@@ -1,0 +1,6 @@
+> npm run render
+
+> cycloid-one-turn@1.0.0 render
+> node reference/encode.mjs
+
+已导出 cycloid-100.mp4 · 960×540 · 360 帧 · 30 fps · 12 秒 · 无音轨

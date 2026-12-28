@@ -1,0 +1,6 @@
+> npm run render -- 50 --hidden
+
+> cycloid-one-turn@1.0.0 render
+> node reference/encode.mjs 50 --hidden
+
+已导出 cycloid-50-hidden.mp4 · 960×540 · 360 帧 · 30 fps · 12 秒 · 无音轨
